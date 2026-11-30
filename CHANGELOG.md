@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-alpha.6 - 30 November 2026
+
+- Feedback / Support: new Discord invite link (the old invite had expired).
+- Feedback / Support: PayPal removed from the support options; GitHub Sponsors and Buy Me a Coffee remain.
+
 ## 0.2.0-alpha.5 - 26 November 2026
 
 - Each app row now has a GO tick and a Stop tick. Untick Stop to leave an app running when you press Stop.

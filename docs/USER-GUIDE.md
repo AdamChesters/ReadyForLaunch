@@ -1,4 +1,4 @@
-# ReadyForLaunch 0.2.0-alpha.5
+# ReadyForLaunch 0.2.0-alpha.6
 
 **Intended for flight sims, usable for anything** — by Adam Chesters.
 
