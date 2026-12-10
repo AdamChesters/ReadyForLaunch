@@ -12,6 +12,8 @@ struct UiTestAccess {
     static bool socialLogosLoaded(Ui& ui){if(ui.socialIcons_.size()!=std::size(adamch_support::content::socials))return false;for(auto& [icon,texture]:ui.socialIcons_)if(!texture.view)return false;return true;}
     static const std::string& feedbackError(Ui& ui){return ui.support_panel_.feedbackError();}
     static void renameText(Ui& ui){ui.actionName_="Renamed tab";}
+    static const std::string& message(Ui& ui){return ui.message_;}
+    static size_t logged(Ui& ui){return ui.log_.size();}
 };
 }
 void check(bool value,const char* message){if(!value)throw std::runtime_error(message);}
@@ -31,7 +33,10 @@ int main() {
             auto frame=[&] {ImGui_ImplDX11_NewFrame();io.DisplaySize={1084,851};io.DeltaTime=1.f/60;ImGui::NewFrame();ui.render();ImGui::Render();ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());};
             auto hover=[&](float x,float y){io.AddMousePosEvent(x,y);frame();frame();frame();check(ImGui::GetCurrentContext()->HoveredIdPreviousFrameItemCount<=1,"no duplicate visible ImGui IDs on hover");return ImGui::GetCurrentContext()->HoveredId;};
             auto click=[&](int button){io.AddMouseButtonEvent(button,true);frame();io.AddMouseButtonEvent(button,false);frame();frame();};
-            frame();frame();auto first=hover(80,120),second=hover(205,120);
+            frame();frame();hover(175,313);click(0); // The first app's name.
+            check(UiTestAccess::message(ui)=="Preview mode does not launch apps.","clicking an app name asks to start it");
+            auto logged=UiTestAccess::logged(ui);click(0);check(UiTestAccess::logged(ui)==logged,"the second press of a double-click is ignored");
+            auto first=hover(80,120),second=hover(205,120);
             check(first&&second&&first!=second,"same-named built-in tabs have distinct interactive IDs");
             hover(80,120);click(1);ImGuiWindow* menu=nullptr;
             for(auto window:ImGui::GetCurrentContext()->Windows)if(window->Active&&(window->Flags&ImGuiWindowFlags_Popup))menu=window;

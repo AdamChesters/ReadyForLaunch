@@ -96,6 +96,13 @@ void Ui::beginSession(){
     if(errors.empty()){activeProfile_=selected().id;seen_.clear();warnedReused_.clear();note("Starting "+selected().name);engine_.tick(GetTickCount64());}
     else for(auto& error:errors)note(error,true);
 }
+// Clicking an app's name starts it straight away, outside any session and whatever its row says.
+void Ui::startNow(const Task& task) {
+    if(preview_){note("Preview mode does not launch apps.");return;}
+    auto error=launchNow(task);
+    if(!error.empty()){note(task.name+": "+error,true);return;}
+    note("Started "+task.name+".");lastObservation_=0;
+}
 void Ui::scan(int tab) {
     if(discovery_.valid())return;
     choices_.clear();loadingTab_=tab;
@@ -159,7 +166,11 @@ void Ui::rows(Profile& p,Group& g,bool active,bool labels) {
             ImGui::TableNextColumn();ImGui::BeginDisabled(!t.enabled||(active&&engine_.stopping()));
             if(ImGui::Checkbox("##Stop",&t.stop)){dirty_=true;engine_.setStop(t.id,t.stop);}ImGui::EndDisabled();tooltip("Close on Stop");
             ImGui::TableNextColumn();ImGui::AlignTextToFramePadding();ImGui::PushFont(ImGui::GetIO().Fonts->Fonts.Size>2?ImGui::GetIO().Fonts->Fonts[2]:nullptr,19);ImGui::TextUnformatted(t.name.c_str());ImGui::PopFont();
-            tooltip(t.target);ImGui::SameLine();ImGui::PushFont(nullptr,12);ImGui::TextColored(muted," %s",sourceName(t.source));ImGui::PopFont();
+            if(ImGui::IsItemHovered()) { // The name is the start button: underlined under the pointer. The second press of a double-click is ignored.
+                auto a=ImGui::GetItemRectMin(),b=ImGui::GetItemRectMax();ImGui::GetWindowDrawList()->AddLine({a.x,b.y},{b.x,b.y},ImGui::GetColorU32(ImGuiCol_Text));
+                ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);if(ImGui::GetMouseClickedCount(0)==1)startNow(t);
+            }
+            tooltip("Start now\n"+t.target);ImGui::SameLine();ImGui::PushFont(nullptr,12);ImGui::TextColored(muted," %s",sourceName(t.source));ImGui::PopFont();
             ImGui::TableNextColumn();ImGui::BeginDisabled(active||!t.enabled);
             if(first&&t.enabled)groupGate(p,g);
             else {

@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.0-alpha.7 - 10 December 2026
 
+- Click an app's name to start it straight away, even when ReadyForLaunch shows it as running.
 - Updated Dear ImGui from 1.92.8 to 1.93.1. The look is unchanged, except that the section bars in the app editor are slightly shorter.
 
 ## 0.2.0-alpha.6 - 30 November 2026

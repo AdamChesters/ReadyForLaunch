@@ -1,4 +1,4 @@
-# ReadyForLaunch 0.2.0-alpha.6
+# ReadyForLaunch 0.2.0-alpha.7
 
 **Intended for flight sims, usable for anything** — by Adam Chesters.
 
@@ -29,6 +29,8 @@ Use an app row's **… → Open target folder** to open its containing or resolv
 ## Groups and timing
 
 Add groups with **+ Add group**. Drag the `::` row handle or use the row menu to reorder/move apps. Each row has two ticks. **GO** starts the app on GO. **Stop** closes it on Stop; untick it to leave that app running. The Stop tick can change during a session, until Stop is pressed.
+
+Click an app's name to start it straight away, on its own. This works at any time, even when ReadyForLaunch shows the app as running, and behaves as if you had started the app from Windows: it is not added to the session, so Stop may not close it. Steam and Store apps decide for themselves whether a second copy opens.
 
 The **first enabled task** shows the group's start rule:
 

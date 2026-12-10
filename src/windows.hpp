@@ -24,6 +24,7 @@ std::vector<AppChoice> installedApps();
 bool normalizeLaunchTarget(Task& task);
 std::filesystem::path targetFolder(const Task& task);
 std::unordered_map<std::string,bool> observeApps(const std::vector<Task>& tasks);
+std::string launchNow(const Task& task);
 class WindowsBackend final:public Backend {
     struct Impl; std::unique_ptr<Impl> impl_;
 public:

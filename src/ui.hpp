@@ -42,7 +42,7 @@ class Ui {
     void helpWindow();void statusWindow();void updateControls();
     void draw_support_panel();
     Profile* profileById(const std::string& id);
-    void beginSession();
+    void beginSession();void startNow(const Task& task);
 public:
     Ui(HWND window,ID3D11Device* device,std::filesystem::path data,bool preview=false,bool offline=false);
     void render();void tick();

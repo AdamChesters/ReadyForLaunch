@@ -8,11 +8,11 @@
 
 By **Adam Chesters ([AdamChesters](https://github.com/AdamChesters))**.
 
-> **ALPHA — 0.2.0-alpha.6 is early test software.** Expect bugs and incomplete app compatibility. Verify your own launch stack and keep a backup of your profiles before relying on it. Process/window detection does not prove a simulator or headset is ready. Stop is a best-effort close request; apps may remain running. This build is unsigned.
+> **ALPHA — 0.2.0-alpha.7 is early test software.** Expect bugs and incomplete app compatibility. Verify your own launch stack and keep a backup of your profiles before relying on it. Process/window detection does not prove a simulator or headset is ready. Stop is a best-effort close request; apps may remain running. This build is unsigned.
 
 Choose a profile, arrange your apps, and press **GO**. Independent groups start together; each follows its own sequence. A group can also wait for another group.
 
-[Download the Windows x64 alpha](https://github.com/AdamChesters/ReadyForLaunch/releases/tag/v0.2.0-alpha.6) · [Quick guide](docs/USER-GUIDE.md) · [Changes](CHANGELOG.md)
+[Download the Windows x64 alpha](https://github.com/AdamChesters/ReadyForLaunch/releases/tag/v0.2.0-alpha.7) · [Quick guide](docs/USER-GUIDE.md) · [Changes](CHANGELOG.md)
 
 Use the per-user **Setup.exe**, or extract the portable ZIP and run `ReadyForLaunch.exe`. Starter profiles are empty until you add your apps. The top-right version indicator checks GitHub Releases and offers verified updates.
 
