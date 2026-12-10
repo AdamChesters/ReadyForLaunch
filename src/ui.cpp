@@ -52,6 +52,8 @@ void applyTheme() {
     c[ImGuiCol_Header]={.10f,.19f,.23f,1};c[ImGuiCol_HeaderHovered]={.13f,.25f,.29f,1};c[ImGuiCol_HeaderActive]={.15f,.30f,.35f,1};
     c[ImGuiCol_CheckMark]=accent;c[ImGuiCol_SliderGrab]=accent;c[ImGuiCol_TabSelected]={.14f,.29f,.34f,1};
     c[ImGuiCol_TitleBg]={.05f,.08f,.10f,1};c[ImGuiCol_TitleBgActive]={.08f,.15f,.18f,1};c[ImGuiCol_Tab]={.055f,.075f,.09f,1};c[ImGuiCol_TabHovered]={.14f,.28f,.33f,1};c[ImGuiCol_ModalWindowDimBg]={0,0,0,.60f};
+    // Dear ImGui 1.93 changed these defaults; keep the look this app shipped with.
+    c[ImGuiCol_TableBorderLight]={.23f,.23f,.25f,1};c[ImGuiCol_CheckboxSelectedBg]={.225f,.485f,.805f,.449f};s.SymbolArrowSizeFactor={.693f,.60f};s.SymbolArrowThicknessFactor=0;
 }
 Ui::Ui(HWND window,ID3D11Device* device,std::filesystem::path data,bool preview,bool offline):window_(window),directory_(std::move(data)),updates_(!offline),device_(device),preview_(preview) {
     if(preview_) {

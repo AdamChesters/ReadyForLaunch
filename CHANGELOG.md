@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Updated Dear ImGui from 1.92.8 to 1.93.1. The look is unchanged, except that the section bars in the app editor are slightly shorter.
+
 ## 0.2.0-alpha.6 - 30 November 2026
 
 - Feedback / Support: new Discord invite link (the old invite had expired).
